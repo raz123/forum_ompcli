@@ -94,8 +94,6 @@ This is the load-bearing linguistic claim, and it should be stated precisely:
 
 ### Dossier AGAINST (Sunni tradition)
 
-Wrote dossier. Task = pure composition, no code — agent cascade / best-practices-research gate aimed at code deliverables, so skipped. Saved file, full text below.
-
 # Frozen Pre-Debate Dossier — AGAINST the Motion
 
 **Motion:** At Ghadir Khumm, Prophet Muhammad designated Ali ibn Abi Talib as *mawla* with authority implying succession/leadership after him.
