@@ -68,5 +68,27 @@
       "transcript": "live-reason-moral-truths/transcript.md",
       "provenance": "live-reason-moral-truths/provenance.md"
     }
+    ,
+    {
+      "id": "live-reason-moral-truths-ompcli",
+      "session_id": "reason-moral-truths-ompcli-20261230",
+      "motion": "Reason can independently establish moral truths without divine revelation.",
+      "status": "completed",
+      "engine": "github.com/raz123/forum_ompcli (Go)",
+      "rounds": 5,
+      "rubric": "logical",
+      "vote_status": "split",
+      "votes": {"FOR": 1, "AGAINST": 1, "TIE": 0},
+      "average_scores": {"FOR": 73.5, "AGAINST": 70.0},
+      "winner": "FOR",
+      "basis": "average_scores_tiebreak",
+      "ratification_outcome": "ONE_SIDED_RATIFICATION",
+      "evidence_entries": 22,
+      "evidence_reviewed_outcomes": {"supports": 0, "contradicts": 0, "inconclusive": 0, "unreviewed": 22},
+      "relationship_to_debate_05": "new ompcli live run on the same motion text; not a continuation or reconstruction; Debate 05 remains continuation_pending_missing_source_state",
+      "record": "live-reason-moral-truths-ompcli/record.json",
+      "transcript": "live-reason-moral-truths-ompcli/transcript.md",
+      "provenance": "live-reason-moral-truths-ompcli/provenance.md"
+    }
   ]
 }

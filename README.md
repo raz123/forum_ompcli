@@ -26,6 +26,7 @@ ratification, and a browser dashboard for manual control.
 > [`debates/README.md`](debates/README.md). A later import of real legacy
 > session JSON is supported losslessly with `forum import-legacy`.
 > A live completed Go-engine debate (`debates/live-reason-moral-truths/`, same motion as Debate 05) is included as a distinct new debate — not a continuation; Debate 05 remains `continuation_pending_missing_source_state`.
+> A second live debate (`debates/live-reason-moral-truths-ompcli/`, omp agents via `scripts/omp-agent.sh`, 5 rounds, split ballot decided for FOR on average scores, `ONE_SIDED_RATIFICATION`) is likewise a distinct new debate, not a continuation of Debate 05.
 
 ## Quick start
 

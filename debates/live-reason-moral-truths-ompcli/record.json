@@ -1,0 +1,84 @@
+{
+  "schema_version": "forum-live-debate-1",
+  "id": "live-reason-moral-truths-ompcli",
+  "session_id": "reason-moral-truths-ompcli-20261230",
+  "motion": "Reason can independently establish moral truths without divine revelation.",
+  "status": "completed",
+  "relationship_to_history": "A new live debate run through the Go Forum engine (ompcli repo) on a motion with the same wording as historical Debate 05. It is NOT a continuation, reconstruction or replacement of Debate 05, which remains continuation_pending_missing_source_state because its original session files were never found. debates/05-reason-moral-truths/record.json sha256 6a17b677b5a62a832b7dea1cd9b007368c387d77147a95a7b5bf11b3ce3eb499 unchanged before/after (git diff empty).",
+  "started_at": "2026-12-30T06:31:11Z",
+  "completed_at": "2026-12-30T06:32:22Z",
+  "engine": {
+    "implementation": "github.com/raz123/forum_ompcli (Go)",
+    "engine_commit": "d59d134eb1d0e3e783fa68a32e8a2493bc4bd516",
+    "protocol_version": "1.0",
+    "config_hash": "1881dbd8673c817b4f09dd2e35358e2a94d7bd7d4dc1da30f3da3a10550e9699",
+    "max_rounds": 5,
+    "rubric": "logical",
+    "weights": {"evidence": 0.1, "logic": 0.6, "rebuttal": 0.2, "intellectual_honesty": 0.1},
+    "early_termination": "both sides set request_end=true in round 5 (round >=2 satisfied); session closed at round 5 of 5 via early termination, not forced cut"
+  },
+  "scope_guardrails": "Epistemic independence only (not ontological independence of moral truths from God); distinguished moral value/obligation/knowledge of divine commands/accountability; did not claim reason establishes all religious duties or replaces revelation; Mu'tazilite rationalism and Ash'ari (al-Juwayni, al-Ghazali) represented as recorded in transcript.",
+  "agents": {
+    "transport": "provider=command via scripts/omp-agent.sh (omp -p --no-session --no-tools --no-lsp --no-pty, omp/19.9.0 on PATH, default model); both sides run as two independent omp agents concurrently per engine design, no same-round peeking (engine-enforced blind packets)",
+    "FOR": "omp default model (via scripts/omp-agent.sh --side FOR)",
+    "AGAINST": "omp default model (via scripts/omp-agent.sh --side AGAINST)",
+    "automated_evidence_reviewer": "agents.UnreviewedReviewer (default; no external verification performed)"
+  },
+  "rounds": [
+    {"round": 1, "evidence": {"FOR": 2, "AGAINST": 3}},
+    {"round": 2, "evidence": {"FOR": 2, "AGAINST": 2}},
+    {"round": 3, "evidence": {"FOR": 2, "AGAINST": 2}},
+    {"round": 4, "evidence": {"FOR": 2, "AGAINST": 2}},
+    {"round": 5, "evidence": {"FOR": 3, "AGAINST": 2}, "request_end": {"FOR": true, "AGAINST": true}}
+  ],
+  "evidence_ledger": {
+    "entries": 22,
+    "finalized": true,
+    "outcomes": {"supports": 0, "contradicts": 0, "inconclusive": 0, "unreviewed": 22},
+    "note": "All 22 entries marked unreviewed by the default automated reviewer honestly (no external verification actually performed; no citations verified or invented by the operator). None treated as established fact."
+  },
+  "ballots": {
+    "FOR_evaluator": {
+      "vote": "AGAINST",
+      "normalized_scores": {"FOR": 69.0, "AGAINST": 79.0},
+      "criteria": {
+        "FOR": {"evidence": 5, "logic": 7, "rebuttal": 7, "intellectual_honesty": 8},
+        "AGAINST": {"evidence": 6, "logic": 8, "rebuttal": 8, "intellectual_honesty": 9}
+      }
+    },
+    "AGAINST_evaluator": {
+      "vote": "FOR",
+      "normalized_scores": {"FOR": 78.0, "AGAINST": 61.0},
+      "criteria": {
+        "FOR": {"evidence": 6, "logic": 8, "rebuttal": 8, "intellectual_honesty": 8},
+        "AGAINST": {"evidence": 6, "logic": 6, "rebuttal": 6, "intellectual_honesty": 7}
+      }
+    },
+    "average_per_rubric": {
+      "FOR": {"evidence": 5.5, "logic": 7.5, "rebuttal": 7.5, "intellectual_honesty": 8.0},
+      "AGAINST": {"evidence": 6.0, "logic": 7.0, "rebuttal": 7.0, "intellectual_honesty": 8.0}
+    },
+    "note": "Each evaluator voted against its own assigned side, producing a split 1-1 vote."
+  },
+  "preliminary_verdict": {
+    "average_scores": {"FOR": 73.5, "AGAINST": 70.0},
+    "votes": {"FOR": 1, "AGAINST": 1, "TIE": 0},
+    "vote_status": "split",
+    "score_leader": "FOR",
+    "winner": "FOR",
+    "basis": "average_scores_tiebreak",
+    "dissent": ["FOR"],
+    "note": "Split vote resolved by higher average weighted score; a tiebreak, not consensus. Dissenting evaluator is FOR (its ballot voted AGAINST)."
+  },
+  "ratification": {
+    "FOR": {"accept": false, "note": "Rejected the FOR tiebreak win, citing its own AGAINST ballot and the fittingness-to-obligation gap"},
+    "AGAINST": {"accept": true},
+    "outcome": "ONE_SIDED_RATIFICATION"
+  },
+  "artifacts": {
+    "transcript_markdown": "transcript.md",
+    "export_json": "export.json",
+    "provenance": "provenance.md",
+    "session": "sessions/reason-moral-truths-ompcli-20261230/ (gitignored runtime dir; not committed, following live-debate precedent of committing exports only)"
+  }
+}
