@@ -16,7 +16,8 @@ const submissionSchema = `{
   "side": "FOR|AGAINST",
   "argument": "substantive argument for this round",
   "rebuttal": "direct response to the opponent's previous-round submission (empty in round 1)",
-  "evidence": [{"id": "FOR-R01-E01", "claim": "specific factual claim", "source": "exact source reference", "evidence_type": "empirical"}],
+  "evidence": [{"id": "FOR-R01-E01", "claim": "specific factual claim", "source": "exact source reference", "evidence_type": "empirical", "locus": "book/chapter/section/edition (required for textual/empirical; omitted => locus_missing flag)"}],
+  "evidence_challenges": [{"evidence_id": "AGAINST-R01-E01", "dispute_type": "unsupported|misattribution|overclaim|wrong_locus", "reason": "why"}],
   "concessions": [],
   "questions": [],
   "uncertainties": [],
@@ -89,6 +90,8 @@ func (s *Session) BuildRoundPacket(side string) (*RoundPacket, error) {
 			if st, ok := prev.Submissions[OtherSide(side)]; ok {
 				sub := st.Submission
 				p.PreviousOpponentSubmission = &sub
+				p.UnansweredQuestions = append([]string{}, sub.Questions...)
+				p.EvidenceChallenges = append([]EvidenceChallenge{}, sub.EvidenceChallenges...)
 			}
 			if st, ok := prev.Submissions[side]; ok {
 				sub := st.Submission

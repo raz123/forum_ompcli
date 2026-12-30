@@ -56,6 +56,8 @@ type Entry struct {
 	Claim        string  `json:"claim"`
 	Source       string  `json:"source"`
 	EvidenceType string  `json:"evidence_type"`
+	Locus        string  `json:"locus,omitempty"`
+	LocusMissing bool    `json:"locus_missing,omitempty"`
 	SubmittedAt  string  `json:"submitted_at,omitempty"`
 	Review       *Review `json:"review"`
 }

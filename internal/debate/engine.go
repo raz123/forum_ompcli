@@ -276,6 +276,7 @@ func (e *Engine) SubmitRound(id string, raw []byte) (*Session, error) {
 			return err
 		}
 		tr.Submissions[prep.sub.Submission.Side] = prep.sub
+		trackSubmission(s, prep.sub.Submission)
 		s.State.AddAudit(now, "submit", fmt.Sprintf("round=%02d side=%s evidence=%d", round, prep.sub.Submission.Side, len(prep.entries)))
 		return nil
 	})
@@ -322,6 +323,7 @@ func (e *Engine) SubmitRoundPair(id string, payloads map[string][]byte) (*Sessio
 		}
 		for _, p := range preps {
 			tr.Submissions[p.sub.Submission.Side] = p.sub
+			trackSubmission(s, p.sub.Submission)
 		}
 		s.State.AddAudit(now, "submit_pair", fmt.Sprintf("round=%02d evidence=%d", round, len(all)))
 		return nil
@@ -358,6 +360,24 @@ func prepareSubmission(s *Session, expectedSide string, raw []byte, round int, n
 	if err := ValidateSubmission(sub, s.Config.SessionID, round, sub.Side); err != nil {
 		return out, err
 	}
+	// Evidence challenges: only opponent evidence from PRIOR rounds (independence); same-round/self/future/unknown rejected.
+	opp := OtherSide(sub.Side)
+	for _, ch := range sub.EvidenceChallenges {
+		var found *evidence.Entry
+		for i := range s.State.EvidenceLedger.Entries {
+			if s.State.EvidenceLedger.Entries[i].ID == ch.EvidenceID {
+				found = &s.State.EvidenceLedger.Entries[i]
+				break
+			}
+		}
+		if found == nil {
+			return out, newValidationError(fmt.Sprintf("evidence_challenge %q: unknown evidence_id (not in prior-round ledger)", ch.EvidenceID))
+		}
+		if found.Side != opp || found.Round >= round {
+			return out, newValidationError(fmt.Sprintf("evidence_challenge %q: must reference opponent evidence from a prior round (found side=%s round=%d, current round=%d)", ch.EvidenceID, found.Side, found.Round, round))
+		}
+	}
+	sub.QuestionsAnsweredClaimed = strings.TrimSpace(sub.Rebuttal) != ""
 	// A side submitting twice in the same round is a duplicate regardless of
 	// whether its evidence would also collide with the ledger.
 	if tr := s.State.CurrentTranscript(); tr != nil {
@@ -385,6 +405,8 @@ func prepareSubmission(s *Session, expectedSide string, raw []byte, round int, n
 			Claim:        ev.Claim,
 			Source:       ev.Source,
 			EvidenceType: ev.EvidenceType,
+			Locus:        ev.Locus,
+			LocusMissing: ev.LocusMissing,
 			SubmittedAt:  now,
 		})
 	}
@@ -393,6 +415,22 @@ func prepareSubmission(s *Session, expectedSide string, raw []byte, round int, n
 	return out, nil
 }
 
+// trackSubmission records unanswered opponent questions (prior round) and claimed-answered flag.
+// No score deduction: text-matching answered questions is fragile NLP; surfaced for reviewers only.
+func trackSubmission(s *Session, sub Submission) {
+	if s.State.UnansweredQuestions == nil {
+		s.State.UnansweredQuestions = map[string][]string{}
+	}
+	if s.State.QuestionsAnsweredClaimed == nil {
+		s.State.QuestionsAnsweredClaimed = map[string]bool{}
+	}
+	s.State.QuestionsAnsweredClaimed[sub.Side] = sub.QuestionsAnsweredClaimed
+	if prev := s.State.TranscriptFor(sub.Round - 1); prev != nil {
+		if st, ok := prev.Submissions[OtherSide(sub.Side)]; ok {
+			s.State.UnansweredQuestions[sub.Side] = append([]string{}, st.Submission.Questions...)
+		}
+	}
+}
 func checkEvidenceUniquenessAcross(s *Session, preps []preparedSubmission) error {
 	existing := map[string]bool{}
 	for _, e := range s.State.EvidenceLedger.Entries {
@@ -517,6 +555,15 @@ func parseBallot(s *Session, expectedSide string, raw []byte, now string) (Ballo
 			return b, err
 		}
 	}
+	{
+		ids := []string{}
+		for _, e := range s.State.EvidenceLedger.Entries {
+			ids = append(ids, e.ID)
+		}
+		if err := ValidateBallotCitation(b, ids); err != nil {
+			return b, err
+		}
+	}
 	if b.ProtocolVersion == "" {
 		b.ProtocolVersion = ProtocolVersion
 	}
@@ -533,7 +580,12 @@ func commitBallots(s *Session, add map[string]Ballot, now string) error {
 		s.State.AddAudit(now, "ballot", fmt.Sprintf("evaluator=%s vote=%s", side, b.Vote))
 	}
 	if len(s.State.Ballots) == 2 {
-		v, err := ComputeVerdict(s.Config.SessionID, s.Config, s.State.Ballots, now)
+		caps := map[string]float64{}
+		for _, side := range ValidSides {
+			caps[side] = EvidenceReliabilityCap(s.State.EvidenceLedger.Entries, side)
+		}
+		s.State.EvidenceReliabilityCap = caps
+		v, err := ComputeVerdictCapped(s.Config.SessionID, s.Config, s.State.Ballots, caps, now)
 		if err != nil {
 			return err
 		}

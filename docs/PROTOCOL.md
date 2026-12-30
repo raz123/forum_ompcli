@@ -110,6 +110,12 @@ Validation rules:
   must be unique within the submission and across the session evidence ledger.
 - Duplicate submission by the same side in the same round is rejected.
 - The exact uploaded JSON is stored in `raw` with the accepted submission.
+- `evidence_challenges[]` (`evidence_id`, `dispute_type` ∈ `misattribution|unsupported|overclaim|wrong_locus`, `reason`): may only reference opponent evidence from a **prior** round already in the ledger. Same-round, self, future or unknown IDs are rejected (independence/blindness). Challenges persist in transcript/export and are exposed in the next round packet (`evidence_challenges`, from opponent's previous submission).
+- `locus` (book/chapter/section/edition) on evidence: required in spirit for `textual`/`empirical`; omitted locus does **not** reject the submission — the entry is flagged `locus_missing=true` (surfaced in ledger/packet/export) and counts against the reliability cap below. Optional for `philosophical`.
+- Round packets carry `unanswered_questions` = opponent's previous-round `questions[]`; state records per-side `unanswered_questions` and `questions_answered_claimed` (true iff next submission's `rebuttal` is non-empty). No automatic score deduction (fragile NLP); data surfaced only.
+- Ballot `rationale` must reference at least one ledger evidence ID or contain `no evidence cited` (new ballots only).
+- Reviewer independence: agents config `reviewer.model` must differ from FOR/AGAINST models when specified; equal models fail runner startup.
+- Reliability cap: per side `evidence_reliability_cap = entries_with_locus / total_entries` (0 entries ⇒ 1). Preliminary (engine-side) average scales that side's `evidence` criterion by the cap before weighting; raw averages preserved as `raw_average_scores` in the verdict. Agent ballots unchanged.
 
 ## 4. Evidence review
 
@@ -178,6 +184,8 @@ contains **no ballot** from either agent.
 weighted(position) = round2( (Σ weight_i * score_i) * 10 )   // 0..100
 average(position)  = round2( mean of weighted(position) over both ballots )
 ```
+
+With caps: `effective_evidence = evidence_score * evidence_reliability_cap[position]`; verdict `average_scores` uses effective scores, `raw_average_scores` shows uncapped.
 
 ## 6. Preliminary verdict
 

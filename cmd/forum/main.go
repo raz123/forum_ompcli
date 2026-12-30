@@ -211,6 +211,7 @@ func cmdCreate(args []string) error {
 	forModel := fs.String("for-model", "", "FOR agent model (recorded in config only)")
 	againstProvider := fs.String("against-provider", "", "AGAINST agent provider")
 	againstModel := fs.String("against-model", "", "AGAINST agent model")
+	reviewerModel := fs.String("reviewer-model", "", "evidence reviewer model (recorded in config only)")
 	if err := parseFlags(fs, args); err != nil {
 		return err
 	}
@@ -246,6 +247,12 @@ func cmdCreate(args []string) error {
 			cfg.Agents = map[string]debate.AgentConfig{}
 		}
 		cfg.Agents[debate.SideAgainst] = debate.AgentConfig{Provider: *againstProvider, Model: *againstModel}
+	}
+	if *reviewerModel != "" {
+		if cfg.Agents == nil {
+			cfg.Agents = map[string]debate.AgentConfig{}
+		}
+		cfg.Agents["REVIEWER"] = debate.AgentConfig{Model: *reviewerModel}
 	}
 	s, err := eng().Create(cfg)
 	if err != nil {

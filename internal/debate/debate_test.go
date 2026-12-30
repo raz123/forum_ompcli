@@ -79,7 +79,7 @@ func ballot(evaluator, vote string, forScores, againstScores CriteriaScores) Bal
 			SideAgainst: againstScores,
 		},
 		Vote:      vote,
-		Rationale: evaluator + " rationale for vote " + vote,
+		Rationale: evaluator + " rationale for vote " + vote + " no evidence cited",
 	}
 }
 
@@ -219,7 +219,7 @@ func TestFullLifecycleAndExport(t *testing.T) {
 
 	// Round 1: both sides submit one evidence item each.
 	forSide := subFor("lifecycle", 1, SideFor, false, EvidenceInput{
-		Claim: "Structured debate reduces decision reversals.", Source: "https://example.org/study-a", EvidenceType: "empirical",
+		Claim: "Structured debate reduces decision reversals.", Source: "https://example.org/study-a", EvidenceType: "empirical", Locus: "study-a methods sec.2",
 	})
 	againstSide := subFor("lifecycle", 1, SideAgainst, false, EvidenceInput{
 		Claim: "Debate can entrench prior positions.", Source: "mock://illustrative/entrenchment", EvidenceType: "illustrative",

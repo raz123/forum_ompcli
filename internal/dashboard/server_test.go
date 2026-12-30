@@ -111,7 +111,7 @@ func ballotBody(sessionID, evaluator, vote string, forEvidence float64) string {
 			debate.SideFor:     {Evidence: forEvidence, Logic: 7, Rebuttal: 7, IntellectualHonesty: 7},
 			debate.SideAgainst: {Evidence: 6, Logic: 6, Rebuttal: 6, IntellectualHonesty: 6},
 		},
-		Vote: vote, Rationale: evaluator + " rationale",
+		Vote: vote, Rationale: evaluator + " rationale no evidence cited",
 	})
 	return string(b)
 }

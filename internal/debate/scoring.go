@@ -1,6 +1,10 @@
 package debate
 
-import "math"
+import (
+	"math"
+
+	"forum_ompcli/internal/evidence"
+)
 
 // WeightedScore applies a rubric to one position's 0..10 criterion scores and
 // normalizes the result to 0..100, rounded to two decimals. The formula is
@@ -11,6 +15,56 @@ func WeightedScore(s CriteriaScores, w Weights) float64 {
 		s.Rebuttal*w.Rebuttal +
 		s.IntellectualHonesty*w.IntellectualHonesty
 	return round2(raw * 10)
+}
+
+// EvidenceReliabilityCap: verified = locus present or not flagged locus_missing (new textual/empirical without locus are flagged at submission; historical entries never flagged count verified). 0 entries => cap 1.
+func EvidenceReliabilityCap(entries []evidence.Entry, side string) float64 {
+	total, verified := 0, 0
+	for _, e := range entries {
+		if e.Side != side {
+			continue
+		}
+		total++
+		if e.Locus != "" || !e.LocusMissing {
+			verified++
+		}
+	}
+	if total == 0 {
+		return 1
+	}
+	return float64(verified) / float64(total)
+}
+
+// AverageScoresCapped is AverageScores with each target's evidence score scaled by caps[target] (default 1).
+func AverageScoresCapped(ballots map[string]Ballot, w Weights, caps map[string]float64) map[string]float64 {
+	out := make(map[string]float64, len(ValidSides))
+	if len(ballots) == 0 {
+		return out
+	}
+	for _, target := range ValidSides {
+		capv, ok := caps[target]
+		if !ok {
+			capv = 1
+		}
+		total, n := 0.0, 0
+		for _, evaluator := range ValidSides {
+			b, ok := ballots[evaluator]
+			if !ok {
+				continue
+			}
+			sc, ok := b.Scores[target]
+			if !ok {
+				continue
+			}
+			sc.Evidence *= capv
+			total += WeightedScore(sc, w)
+			n++
+		}
+		if n > 0 {
+			out[target] = round2(total / float64(n))
+		}
+	}
+	return out
 }
 
 // AverageScores computes the mean weighted score for each position across the

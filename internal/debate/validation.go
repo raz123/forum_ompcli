@@ -119,6 +119,18 @@ func NormalizeConfig(c *Config) error {
 		}
 	}
 	for side, ac := range c.Agents {
+		if side == "REVIEWER" {
+			// Reviewer provenance only: provider optional, model required, must differ from debating models.
+			if strings.TrimSpace(ac.Model) == "" {
+				errs = append(errs, "agents.REVIEWER.model is required")
+			}
+			for _, s := range ValidSides {
+				if m := strings.TrimSpace(c.Agents[s].Model); m != "" && m == strings.TrimSpace(ac.Model) {
+					errs = append(errs, fmt.Sprintf("agents.REVIEWER.model %q must differ from %s model (reviewer independence)", ac.Model, s))
+				}
+			}
+			continue
+		}
 		if !ValidSide(side) {
 			errs = append(errs, fmt.Sprintf("agents: unknown side %q", side))
 		}
@@ -170,6 +182,18 @@ func ValidateSubmission(sub Submission, sessionID string, round int, expectedSid
 			seenID[id] = true
 		}
 	}
+	for i, ch := range sub.EvidenceChallenges {
+		prefix := fmt.Sprintf("evidence_challenges[%d]", i)
+		if strings.TrimSpace(ch.EvidenceID) == "" {
+			errs = append(errs, prefix+".evidence_id is required")
+		}
+		if !ValidDisputeTypes[strings.TrimSpace(ch.DisputeType)] {
+			errs = append(errs, fmt.Sprintf("%s.dispute_type %q is not one of misattribution, unsupported, overclaim, wrong_locus", prefix, ch.DisputeType))
+		}
+		if strings.TrimSpace(ch.Reason) == "" {
+			errs = append(errs, prefix+".reason is required")
+		}
+	}
 	return newValidationError(errs...)
 }
 
@@ -197,6 +221,9 @@ func NormalizeSubmission(sub *Submission, round int, existingIDs map[string]bool
 		ev.Claim = strings.TrimSpace(ev.Claim)
 		ev.Source = strings.TrimSpace(ev.Source)
 		ev.EvidenceType = strings.ToLower(strings.TrimSpace(ev.EvidenceType))
+		ev.Locus = strings.TrimSpace(ev.Locus)
+		// Locus required for textual/empirical; missing flagged (locus_missing), not rejected — wild agents omit it.
+		ev.LocusMissing = (ev.EvidenceType == "textual" || ev.EvidenceType == "empirical") && ev.Locus == ""
 	}
 	// Assign ids after validating provided ones, so generated ids never
 	// collide with provided ids or earlier ledger ids.
@@ -286,6 +313,23 @@ func ValidateBallot(b Ballot, sessionID string, expectedSide string) error {
 		errs = append(errs, "rationale is required")
 	}
 	return newValidationError(errs...)
+}
+
+// ValidateBallotCitation requires rationale to cite a ledger evidence ID or explicitly state "no evidence cited".
+func ValidateBallotCitation(b Ballot, ledgerIDs []string) error {
+	if len(ledgerIDs) == 0 {
+		return nil
+	}
+	r := strings.ToLower(b.Rationale)
+	if strings.Contains(r, "no evidence cited") {
+		return nil
+	}
+	for _, id := range ledgerIDs {
+		if id != "" && strings.Contains(r, strings.ToLower(id)) {
+			return nil
+		}
+	}
+	return newValidationError("ballot rationale must reference at least one evidence ID from the ledger or contain \"no evidence cited\"")
 }
 
 // ValidateRatification validates an agent's response to the preliminary verdict.

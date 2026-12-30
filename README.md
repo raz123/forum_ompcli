@@ -196,6 +196,14 @@ CREATED → ROUND_01 → ROUND_02 → … → ROUND_N → DEBATE_CLOSED
   and validate. A failed or invalid agent call leaves the session state
   untouched, so the debate can be retried or finished manually.
 
+
+## Protocol enhancements (evidence challenges, locus, caps)
+
+- `evidence_challenges[]` on submissions: opponent prior-round evidence only (same-round/self/unknown rejected); `dispute_type` ∈ misattribution|unsupported|overclaim|wrong_locus.
+- Evidence `locus` for textual/empirical: missing locus flagged `locus_missing=true` (not rejected), surfaced in ledger/packet.
+- `evidence_reliability_cap = entries_with_locus/total` (0 entries ⇒ 1) scales the evidence criterion in engine-side preliminary averages; raw averages preserved as `raw_average_scores`.
+- Packets/state expose `unanswered_questions` + `questions_answered_claimed` (no auto-deduction).
+- Ballot rationale must cite a ledger evidence ID or say `no evidence cited`; reviewer model must differ from debating models when both specified. See `docs/PROTOCOL.md` §3/§5.
 Full wire format: [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
 
 ## Session storage

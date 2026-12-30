@@ -161,22 +161,35 @@ type EvidenceInput struct {
 	Claim        string `json:"claim"`
 	Source       string `json:"source"`
 	EvidenceType string `json:"evidence_type"`
+	Locus        string `json:"locus,omitempty"`
+	LocusMissing bool   `json:"locus_missing,omitempty"`
 }
+
+// EvidenceChallenge disputes an opponent evidence entry from a prior round.
+type EvidenceChallenge struct {
+	EvidenceID  string `json:"evidence_id"`
+	DisputeType string `json:"dispute_type"`
+	Reason      string `json:"reason"`
+}
+
+var ValidDisputeTypes = map[string]bool{"misattribution": true, "unsupported": true, "overclaim": true, "wrong_locus": true}
 
 // Submission is a debater's round submission (protocol v1.0).
 type Submission struct {
-	ProtocolVersion string          `json:"protocol_version"`
-	SessionID       string          `json:"session_id"`
-	Round           int             `json:"round"`
-	Side            string          `json:"side"`
-	Argument        string          `json:"argument"`
-	Rebuttal        string          `json:"rebuttal"`
-	Evidence        []EvidenceInput `json:"evidence"`
-	Concessions     []string        `json:"concessions"`
-	Questions       []string        `json:"questions"`
-	Uncertainties   []string        `json:"uncertainties"`
-	RequestEnd      bool            `json:"request_end"`
-	Improvements    []string        `json:"improvements"`
+	ProtocolVersion          string              `json:"protocol_version"`
+	SessionID                string              `json:"session_id"`
+	Round                    int                 `json:"round"`
+	Side                     string              `json:"side"`
+	Argument                 string              `json:"argument"`
+	Rebuttal                 string              `json:"rebuttal"`
+	Evidence                 []EvidenceInput     `json:"evidence"`
+	EvidenceChallenges       []EvidenceChallenge `json:"evidence_challenges,omitempty"`
+	QuestionsAnsweredClaimed bool                `json:"questions_answered_claimed,omitempty"`
+	Concessions              []string            `json:"concessions"`
+	Questions                []string            `json:"questions"`
+	Uncertainties            []string            `json:"uncertainties"`
+	RequestEnd               bool                `json:"request_end"`
+	Improvements             []string            `json:"improvements"`
 }
 
 // StoredSubmission keeps the normalized submission, the exact original
@@ -263,17 +276,19 @@ const (
 
 // Verdict is the deterministic result computed from both independent ballots.
 type Verdict struct {
-	ProtocolVersion string             `json:"protocol_version"`
-	SessionID       string             `json:"session_id"`
-	ComputedAt      string             `json:"computed_at"`
-	BallotCount     int                `json:"ballot_count"`
-	AverageScores   map[string]float64 `json:"average_scores"`
-	Votes           map[string]int     `json:"votes"`
-	VoteStatus      string             `json:"vote_status"`
-	ScoreLeader     string             `json:"score_leader"`
-	Winner          string             `json:"winner"`
-	Basis           string             `json:"basis"`
-	Dissent         []string           `json:"dissent,omitempty"`
+	ProtocolVersion        string             `json:"protocol_version"`
+	SessionID              string             `json:"session_id"`
+	ComputedAt             string             `json:"computed_at"`
+	BallotCount            int                `json:"ballot_count"`
+	AverageScores          map[string]float64 `json:"average_scores"`
+	RawAverageScores       map[string]float64 `json:"raw_average_scores,omitempty"`
+	EvidenceReliabilityCap map[string]float64 `json:"evidence_reliability_cap,omitempty"`
+	Votes                  map[string]int     `json:"votes"`
+	VoteStatus             string             `json:"vote_status"`
+	ScoreLeader            string             `json:"score_leader"`
+	Winner                 string             `json:"winner"`
+	Basis                  string             `json:"basis"`
+	Dissent                []string           `json:"dissent,omitempty"`
 }
 
 // AuditEntry is one append-only audit event recorded in the session state.
@@ -285,22 +300,25 @@ type AuditEntry struct {
 
 // State is the mutable session state persisted to state.json.
 type State struct {
-	ProtocolVersion    string                  `json:"protocol_version"`
-	SessionID          string                  `json:"session_id"`
-	Phase              Phase                   `json:"phase"`
-	CurrentRound       int                     `json:"current_round"`
-	ConfigHash         string                  `json:"config_hash"`
-	EndedEarly         bool                    `json:"ended_early,omitempty"`
-	Transcript         []RoundTranscript       `json:"transcript"`
-	EvidenceLedger     evidence.Ledger         `json:"evidence_ledger"`
-	Ballots            map[string]Ballot       `json:"ballots"`
-	Verdict            *Verdict                `json:"verdict,omitempty"`
-	Ratifications      map[string]Ratification `json:"ratifications"`
-	RatificationStatus string                  `json:"ratification_status,omitempty"`
-	FinalOutcome       string                  `json:"final_outcome,omitempty"`
-	Audit              []AuditEntry            `json:"audit"`
-	CreatedAt          string                  `json:"created_at"`
-	UpdatedAt          string                  `json:"updated_at"`
+	ProtocolVersion          string                  `json:"protocol_version"`
+	SessionID                string                  `json:"session_id"`
+	Phase                    Phase                   `json:"phase"`
+	CurrentRound             int                     `json:"current_round"`
+	ConfigHash               string                  `json:"config_hash"`
+	EndedEarly               bool                    `json:"ended_early,omitempty"`
+	Transcript               []RoundTranscript       `json:"transcript"`
+	EvidenceLedger           evidence.Ledger         `json:"evidence_ledger"`
+	Ballots                  map[string]Ballot       `json:"ballots"`
+	Verdict                  *Verdict                `json:"verdict,omitempty"`
+	Ratifications            map[string]Ratification `json:"ratifications"`
+	RatificationStatus       string                  `json:"ratification_status,omitempty"`
+	FinalOutcome             string                  `json:"final_outcome,omitempty"`
+	EvidenceReliabilityCap   map[string]float64      `json:"evidence_reliability_cap,omitempty"`
+	UnansweredQuestions      map[string][]string     `json:"unanswered_questions,omitempty"`
+	QuestionsAnsweredClaimed map[string]bool         `json:"questions_answered_claimed,omitempty"`
+	Audit                    []AuditEntry            `json:"audit"`
+	CreatedAt                string                  `json:"created_at"`
+	UpdatedAt                string                  `json:"updated_at"`
 }
 
 // RoundTranscript returns the transcript for a specific round.
@@ -382,24 +400,26 @@ const (
 // intentionally contains only the opponent's *previous* round submission, so
 // the two agents' current-round submissions stay blind to each other.
 type RoundPacket struct {
-	ProtocolVersion            string           `json:"protocol_version"`
-	Kind                       string           `json:"kind"`
-	SessionID                  string           `json:"session_id"`
-	Round                      int              `json:"round"`
-	MaxRounds                  int              `json:"max_rounds"`
-	Side                       string           `json:"side"`
-	Motion                     string           `json:"motion"`
-	Scope                      string           `json:"scope"`
-	Definitions                []string         `json:"definitions"`
-	Position                   string           `json:"position"`
-	OpponentPosition           string           `json:"opponent_position"`
-	Rubric                     string           `json:"rubric"`
-	Weights                    Weights          `json:"weights"`
-	SpecialInstructions        string           `json:"special_instructions"`
-	PreviousOpponentSubmission *Submission      `json:"previous_opponent_submission"`
-	YourPreviousSubmission     *Submission      `json:"your_previous_submission"`
-	EvidenceLedger             []evidence.Entry `json:"evidence_ledger"`
-	ResponseInstructions       string           `json:"response_instructions"`
+	ProtocolVersion            string              `json:"protocol_version"`
+	Kind                       string              `json:"kind"`
+	SessionID                  string              `json:"session_id"`
+	Round                      int                 `json:"round"`
+	MaxRounds                  int                 `json:"max_rounds"`
+	Side                       string              `json:"side"`
+	Motion                     string              `json:"motion"`
+	Scope                      string              `json:"scope"`
+	Definitions                []string            `json:"definitions"`
+	Position                   string              `json:"position"`
+	OpponentPosition           string              `json:"opponent_position"`
+	Rubric                     string              `json:"rubric"`
+	Weights                    Weights             `json:"weights"`
+	SpecialInstructions        string              `json:"special_instructions"`
+	PreviousOpponentSubmission *Submission         `json:"previous_opponent_submission"`
+	YourPreviousSubmission     *Submission         `json:"your_previous_submission"`
+	EvidenceLedger             []evidence.Entry    `json:"evidence_ledger"`
+	ResponseInstructions       string              `json:"response_instructions"`
+	UnansweredQuestions        []string            `json:"unanswered_questions,omitempty"`
+	EvidenceChallenges         []EvidenceChallenge `json:"evidence_challenges,omitempty"`
 }
 
 // BallotPacket is the JSON packet an agent receives when voting. It contains

@@ -31,8 +31,23 @@ type ProviderConfig struct {
 
 // AgentsConfig maps the two debating sides to provider configurations.
 type AgentsConfig struct {
-	FOR     ProviderConfig `json:"FOR"`
-	AGAINST ProviderConfig `json:"AGAINST"`
+	FOR      ProviderConfig  `json:"FOR"`
+	AGAINST  ProviderConfig  `json:"AGAINST"`
+	Reviewer *ProviderConfig `json:"reviewer,omitempty"`
+}
+
+// ValidateReviewerIndependence rejects a reviewer model identical to a debating side model (when all specified).
+func ValidateReviewerIndependence(cfg AgentsConfig) error {
+	if cfg.Reviewer == nil || strings.TrimSpace(cfg.Reviewer.Model) == "" {
+		return nil
+	}
+	rm := strings.TrimSpace(cfg.Reviewer.Model)
+	for side, m := range map[string]string{"FOR": cfg.FOR.Model, "AGAINST": cfg.AGAINST.Model} {
+		if strings.TrimSpace(m) == rm {
+			return fmt.Errorf("reviewer model %q must differ from %s model (reviewer independence)", rm, side)
+		}
+	}
+	return nil
 }
 
 // LoadAgentsConfig reads an agents.json file.
@@ -468,6 +483,11 @@ func (m *MockAgent) Evaluate(ctx context.Context, p debate.BallotPacket) (debate
 		}
 		vote = debate.VoteAgainst
 		rationale = "Mock evaluator: the AGAINST side is judged stronger on logic and rebuttal in this offline demonstration."
+	}
+	if len(p.EvidenceLedger.Entries) > 0 {
+		rationale += " Cited evidence: " + p.EvidenceLedger.Entries[0].ID + "."
+	} else {
+		rationale += " no evidence cited."
 	}
 	return debate.Ballot{
 		ProtocolVersion: debate.ProtocolVersion,

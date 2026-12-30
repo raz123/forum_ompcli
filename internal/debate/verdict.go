@@ -16,6 +16,11 @@ const (
 // independent ballots. A higher average score is never treated as unanimous
 // agreement: the vote status is reported separately from the score leader.
 func ComputeVerdict(sessionID string, cfg Config, ballots map[string]Ballot, at string) (*Verdict, error) {
+	return ComputeVerdictCapped(sessionID, cfg, ballots, nil, at)
+}
+
+// ComputeVerdictCapped applies evidence_reliability_cap to engine-side averages; raw averages preserved in RawAverageScores.
+func ComputeVerdictCapped(sessionID string, cfg Config, ballots map[string]Ballot, caps map[string]float64, at string) (*Verdict, error) {
 	if len(ballots) != 2 {
 		return nil, fmt.Errorf("verdict requires both independent ballots (have %d)", len(ballots))
 	}
@@ -29,7 +34,8 @@ func ComputeVerdict(sessionID string, cfg Config, ballots map[string]Ballot, at 
 		}
 	}
 
-	avg := AverageScores(ballots, cfg.Weights)
+	rawAvg := AverageScores(ballots, cfg.Weights)
+	avg := AverageScoresCapped(ballots, cfg.Weights, caps)
 	votes := map[string]int{VoteFor: 0, VoteAgainst: 0, VoteTie: 0}
 	for _, side := range ValidSides {
 		votes[ballots[side].Vote]++
@@ -67,16 +73,18 @@ func ComputeVerdict(sessionID string, cfg Config, ballots map[string]Ballot, at 
 	}
 
 	v := &Verdict{
-		ProtocolVersion: ProtocolVersion,
-		SessionID:       sessionID,
-		ComputedAt:      at,
-		BallotCount:     len(ballots),
-		AverageScores:   avg,
-		Votes:           votes,
-		VoteStatus:      voteStatus,
-		ScoreLeader:     scoreLeader,
-		Winner:          winner,
-		Basis:           basis,
+		ProtocolVersion:        ProtocolVersion,
+		SessionID:              sessionID,
+		ComputedAt:             at,
+		BallotCount:            len(ballots),
+		AverageScores:          avg,
+		RawAverageScores:       rawAvg,
+		EvidenceReliabilityCap: caps,
+		Votes:                  votes,
+		VoteStatus:             voteStatus,
+		ScoreLeader:            scoreLeader,
+		Winner:                 winner,
+		Basis:                  basis,
 	}
 	// Dissent records evaluators whose ballot voted for something other than
 	// the outcome. An evaluator who voted TIE is not counted as dissenting

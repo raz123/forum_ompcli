@@ -25,6 +25,9 @@ type Runner struct {
 // NewRunner builds agents from configuration and returns a Runner. If
 // reviewer is nil, the honest UnreviewedReviewer is used.
 func NewRunner(engine *debate.Engine, cfg AgentsConfig, reviewer Reviewer) (*Runner, error) {
+	if err := ValidateReviewerIndependence(cfg); err != nil {
+		return nil, err
+	}
 	agents, err := BuildAgents(cfg)
 	if err != nil {
 		return nil, err

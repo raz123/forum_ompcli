@@ -138,7 +138,7 @@ func ballotJSON(t *testing.T, sessionID, evaluator, vote string, forScores, agai
 			debate.SideAgainst: againstScores,
 		},
 		Vote:      vote,
-		Rationale: rationale,
+		Rationale: rationale + " no evidence cited",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -202,7 +202,7 @@ func TestCLIManualDebateFlow(t *testing.T) {
 
 	// FOR submits with one evidence claim.
 	forSub := submission(t, id, 1, debate.SideFor, "Structured debate surfaces reasons and evidence in the open.", "",
-		false, debate.EvidenceInput{ID: "FOR-R01-E01", Claim: "Structured deliberation reduces groupthink.", Source: "https://example.org/deliberation", EvidenceType: "empirical"})
+		false, debate.EvidenceInput{ID: "FOR-R01-E01", Claim: "Structured deliberation reduces groupthink.", Source: "https://example.org/deliberation", EvidenceType: "empirical", Locus: "deliberation study ch.3"})
 	out = mustCLI(t, sessions, forSub, "submit", id, "--side", "FOR")
 	if !strings.Contains(out, "Submission accepted") {
 		t.Fatalf("submit FOR output: %s", out)
@@ -232,7 +232,7 @@ func TestCLIManualDebateFlow(t *testing.T) {
 	// AGAINST submits from a file rather than stdin.
 	againstFile := filepath.Join(t.TempDir(), "against-r1.json")
 	againstRaw := submission(t, id, 1, debate.SideAgainst, "Structured debate can entrench positions and amplify weak evidence.", "",
-		false, debate.EvidenceInput{Claim: "Debate can polarize groups.", Source: "https://example.org/polarization", EvidenceType: "empirical"})
+		false, debate.EvidenceInput{Claim: "Debate can polarize groups.", Source: "https://example.org/polarization", EvidenceType: "empirical", Locus: "polarization study ch.4"})
 	if err := os.WriteFile(againstFile, []byte(againstRaw), 0o644); err != nil {
 		t.Fatal(err)
 	}
