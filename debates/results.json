@@ -1,0 +1,72 @@
+{
+  "schema_version": "forum-results-1",
+  "generated_at": "2026-12-30",
+  "provenance_note": "These are the reported outcomes of the earlier Python prototype as recorded in the Master Project Handoff brief. The original Python repository and its session/transcript files were not present in the migration environment; no transcript, ballot, evidence review or verdict content has been fabricated. See ../docs/MIGRATION_ASSESSMENT.md.",
+  "debates": [
+    {
+      "debate_number": 2,
+      "id": "debate-02",
+      "motion": "Modular monolith versus microservices.",
+      "status": "completed",
+      "winner": "FOR",
+      "reported_average_scores": { "FOR": 82, "AGAINST": 77 },
+      "record": "02-modular-monolith-vs-microservices/record.json"
+    },
+    {
+      "debate_number": 3,
+      "id": "debate-03",
+      "motion": "Should engineers be prohibited from deploying code on Fridays?",
+      "status": "completed",
+      "winner": "AGAINST",
+      "reported_average_scores": { "FOR": 76, "AGAINST": 82.5 },
+      "record": "03-friday-deploys/record.json"
+    },
+    {
+      "debate_number": 4,
+      "id": "debate-04",
+      "motion": "Full automation of software quality assurance is ultimately achievable.",
+      "status": "completed",
+      "winner": "FOR",
+      "reported_average_scores": { "FOR": 82.5, "AGAINST": 77.5 },
+      "record": "04-qa-automation/record.json"
+    },
+    {
+      "debate_number": 5,
+      "id": "debate-05",
+      "motion": "Reason can independently establish moral truths without divine revelation.",
+      "status": "continuation_pending_missing_source_state",
+      "winner": null,
+      "reported_average_scores": null,
+      "reported_state_at_handoff": "round 2 underway, opening references audited",
+      "record": "05-reason-moral-truths/record.json"
+    }
+  ],
+  "engine_generated_demo": {
+    "session_id": "demo-offline",
+    "path": "../sessions/demo-offline/",
+    "note": "Produced by this Go implementation with deterministic mock agents. It is an offline demonstration, not a historical debate."
+  },
+  "live_debates": [
+    {
+      "id": "live-reason-moral-truths",
+      "session_id": "reason-moral-truths-live",
+      "motion": "Reason can independently establish moral truths without divine revelation.",
+      "status": "completed",
+      "engine": "github.com/raz123/forum_opencode (Go)",
+      "rounds": 3,
+      "rubric": "logical",
+      "vote_status": "split",
+      "votes": {"FOR": 1, "AGAINST": 1, "TIE": 0},
+      "average_scores": {"FOR": 71.5, "AGAINST": 74.5},
+      "winner": "AGAINST",
+      "basis": "average_scores_tiebreak",
+      "ratification_outcome": "ONE_SIDED_RATIFICATION",
+      "evidence_entries": 28,
+      "evidence_reviewed_outcomes": {"supports": 0, "contradicts": 0, "inconclusive": 0, "unreviewed": 28},
+      "relationship_to_debate_05": "new Go-engine debate on the same motion text; not a continuation or reconstruction; Debate 05 remains continuation_pending_missing_source_state",
+      "record": "live-reason-moral-truths/record.json",
+      "transcript": "live-reason-moral-truths/transcript.md",
+      "provenance": "live-reason-moral-truths/provenance.md"
+    }
+  ]
+}

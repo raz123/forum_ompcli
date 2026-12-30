@@ -1,0 +1,20 @@
+# Build artifacts
+/bin/
+/forum
+/forum_ompcli
+*.exe
+*.test
+*.out
+
+# Generated runtime sessions (demo/run output; debates/ holds the records)
+/sessions/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Local agent configuration / secrets
+agents.json
+.env
+*.local.json

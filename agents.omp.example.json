@@ -1,0 +1,12 @@
+{
+  "FOR": {
+    "provider": "command",
+    "command": ["./scripts/omp-agent.sh", "--side", "FOR"],
+    "timeout_seconds": 600
+  },
+  "AGAINST": {
+    "provider": "command",
+    "command": ["./scripts/omp-agent.sh", "--side", "AGAINST"],
+    "timeout_seconds": 600
+  }
+}
