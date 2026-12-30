@@ -113,5 +113,33 @@
       "transcript": "live-reason-moral-truths-rematch/transcript.md",
       "provenance": "live-reason-moral-truths-rematch/provenance.md"
     }
+    ,
+    {
+      "id": "ghadir-khumm-shia-sunni",
+      "session_id": "ghadir-khumm-staged-20261230",
+      "motion": "At Ghadir Khumm, the Prophet Muhammad designated Ali ibn Abi Talib as mawla with authority implying succession/leadership after him.",
+      "status": "completed",
+      "engine": "github.com/raz123/forum_ompcli (Go)",
+      "sides": {"FOR": "Shia tradition", "AGAINST": "Sunni tradition"},
+      "rounds": 5,
+      "rubric": "logical",
+      "vote_status": "unanimous",
+      "votes": {"FOR": 0, "AGAINST": 2, "TIE": 0},
+      "average_scores_raw": {"FOR": 67.0, "AGAINST": 78.5},
+      "average_scores_capped": {"FOR": 67.0, "AGAINST": 78.5},
+      "evidence_reliability_cap": {"FOR": 1, "AGAINST": 1},
+      "winner": "AGAINST",
+      "basis": "unanimous_vote",
+      "ratification_outcome": "MUTUAL_AGREEMENT",
+      "evidence_entries": 37,
+      "evidence_locus_missing": 0,
+      "evidence_challenges": 26,
+      "evidence_reviewed_outcomes": {"supports": 28, "contradicts": 0, "inconclusive": 9, "unreviewed": 0},
+      "models": {"FOR": "muse-ember-1.1", "AGAINST": "glm-5.3", "evidence_reviewer": "deepseek-v4-pro"},
+      "relationship_to_history": "new tradition-vs-tradition expert debate format; distinct from all prior debates; prior records untouched",
+      "record": "ghadir-khumm-shia-sunni/record.json",
+      "transcript": "ghadir-khumm-shia-sunni/transcript.md",
+      "provenance": "ghadir-khumm-shia-sunni/provenance.md"
+    }
   ]
 }

@@ -1,0 +1,371 @@
+{
+  "schema_version": "forum-live-debate-1",
+  "id": "ghadir-khumm-shia-sunni",
+  "session_id": "ghadir-khumm-staged-20261230",
+  "motion": "At Ghadir Khumm, the Prophet Muhammad designated Ali ibn Abi Talib as mawla with authority implying succession/leadership after him.",
+  "status": "completed",
+  "sides": {
+    "FOR": "Shia tradition",
+    "AGAINST": "Sunni tradition"
+  },
+  "relationship_to_history": "New expert debate format (tradition-vs-tradition), distinct from all prior debates (02-05 and prior live runs). Prior records untouched.",
+  "engine": {
+    "implementation": "github.com/raz123/forum_ompcli (Go)",
+    "protocol_version": "1.0",
+    "config_hash": "255321f316fc82b173f269541013a95ac7acc1a7566e6aad58f67b1c4b5ee84c",
+    "max_rounds": 5,
+    "rubric": "logical",
+    "weights": {
+      "evidence": 0.1,
+      "logic": 0.6,
+      "rebuttal": 0.2,
+      "intellectual_honesty": 0.1
+    }
+  },
+  "scope": "Ghadir event, mawla semantics, designation vs declaration of love/standing. Saqifah only as context, not proof. FOR=Shia tradition, AGAINST=Sunni tradition.",
+  "agents": {
+    "FOR": "muse-ember-1.1 via scripts/omp-agent.sh --side FOR",
+    "AGAINST": "glm-5.3 via scripts/omp-agent.sh --side AGAINST",
+    "evidence_reviewer": "deepseek-v4-pro, neutral third model, applied via forum review CLI in EVIDENCE_REVIEW phase before finalize-evidence"
+  },
+  "dossiers": {
+    "FOR (Shia)": {
+      "file_in_transcript": "dossier-FOR section",
+      "top_loci": [
+        "al-Kafi, Usul, Kitab al-Hujja, Dar al-Kutub ed. approx 1:287-292 (hadith no. uncertain)",
+        "al-Amini, al-Ghadir vol.1 (transmission survey, mawla lexical chapter, congratulations reports)",
+        "Bihar al-Anwar vol.37 Ghadir/designation chapters (volume/topic; page loci edition-dependent)",
+        "Jami' al-Tirmidhi 3713; Sunan Ibn Majah 121; Sahih Muslim 2408 (Thaqalayn context)"
+      ],
+      "uncertainties": "Kafi/Bihar exact numbering edition-dependent; ba'di wording, Umar congratulation and Harith narratives chains contested; Amini tawatur is his thesis; pen/calamity linkage interpretive"
+    },
+    "AGAINST (Sunni)": {
+      "file_in_transcript": "dossier-AGAINST section",
+      "top_loci": [
+        "Sahih Muslim, Kitab Fada'il al-Sahaba, Zayd b. Arqam no.2408 (no mawla sentence in that narration)",
+        "Sunan al-Tirmidhi, Kitab al-Manaqib 3712-3713 (du'a love/enmity frame)",
+        "al-Mustadrak, Kitab Ma'rifat al-Sahaba, manaqib Ali cluster approx 4645-4670 (numbering varies)",
+        "Quran 2:257, 8:40, 47:11 mawla usage; Bukhari 4416/Muslim 2404 Tabuk explicit appointment contrast"
+      ],
+      "uncertainties": "Nasa'i Khasa'is and Mustadrak numbering varies by edition; Yemen-complaint context chains weaker; al-Dhahabi Talkhis concurrence contested; no Bukhari Ghadir locus"
+    },
+    "method": "Pre-round agent calls (omp -p, packet-style prompt, one per side, distinct models) before Round 1; dossiers frozen in session dir (dossier-FOR.md/dossier-AGAINST.md, gitignored runtime) and reproduced in transcript.md header; key loci also embedded in frozen config special_instructions. Engine has no dossier stage; no engine state machine hacked."
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "evidence": {
+        "FOR": 6,
+        "AGAINST": 6
+      },
+      "request_end": {
+        "AGAINST": false,
+        "FOR": false
+      }
+    },
+    {
+      "round": 2,
+      "evidence": {
+        "FOR": 4,
+        "AGAINST": 3
+      },
+      "request_end": {
+        "AGAINST": false,
+        "FOR": false
+      }
+    },
+    {
+      "round": 3,
+      "evidence": {
+        "FOR": 3,
+        "AGAINST": 3
+      },
+      "request_end": {
+        "AGAINST": false,
+        "FOR": false
+      }
+    },
+    {
+      "round": 4,
+      "evidence": {
+        "FOR": 3,
+        "AGAINST": 3
+      },
+      "request_end": {
+        "AGAINST": false,
+        "FOR": false
+      }
+    },
+    {
+      "round": 5,
+      "evidence": {
+        "FOR": 3,
+        "AGAINST": 3
+      },
+      "request_end": {
+        "AGAINST": true,
+        "FOR": false
+      }
+    }
+  ],
+  "early_termination": "No early end: only AGAINST requested end (R5); cap of 5 rounds closed debate.",
+  "evidence_ledger": {
+    "entries": 37,
+    "finalized": true,
+    "finalized_before_ballots": true,
+    "locus_missing": 0,
+    "outcomes": {
+      "supports": 28,
+      "inconclusive": 9
+    },
+    "reviewer": "neutral-reviewer-deepseek-v4-pro",
+    "note": "Reviewer used model knowledge only; no page-level verification (per-item notes in export/transcript). No direct state.json edits."
+  },
+  "evidence_challenges": {
+    "total": 26,
+    "by_challenger": {
+      "AGAINST": 14,
+      "FOR": 12
+    },
+    "by_type": {
+      "overclaim": 20,
+      "unsupported": 5,
+      "misattribution": 1
+    },
+    "items": [
+      {
+        "round": 2,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R01-E01",
+        "dispute_type": "overclaim",
+        "reason": "Tirmidhi 3713 and Ibn Majah 121 transmit the mawla sentence and love/enmity du'a; 'locating Ali's mawla-relation in that [awla] authority relation' is an interpretive gloss not present in the transmitted text, and the awla preamble itself grounds a claim upon believers' loyalty, not a transfer of ruling office. The locus supports the sentence's existence, not FOR's reading of it."
+      },
+      {
+        "round": 2,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R01-E02",
+        "dispute_type": "overclaim",
+        "reason": "Q33:6 grounds the preamble's wording, but the verse's own continuation ('and his wives are their mothers') shows it governs relational and kinship rights; citing it as grounding an authority-to-succeed relation imports a sense the verse context does not carry."
+      },
+      {
+        "round": 2,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R01-E03",
+        "dispute_type": "overclaim",
+        "reason": "al-Kafi, Kitab al-Hujja transmitting Ghadir as designation is Shia tradition-internal testimony. It can show what the Shia tradition holds, but cannot serve as independent disambiguation of a sentence transmitted in the Sunni corpus; using it for that purpose is circular corroboration."
+      },
+      {
+        "round": 2,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R01-E04",
+        "dispute_type": "overclaim",
+        "reason": "al-Amini's al-Ghadir is a 20th-century polemical compilation, not primary lexical or isnad evidence; its lexical argument repackages the polysemy problem rather than resolving it, and the congratulations material it records is chain-contested (a concession FOR itself made). The locus supports collection, not proof."
+      },
+      {
+        "round": 2,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R01-E06",
+        "dispute_type": "overclaim",
+        "reason": "FOR itself concedes Muslim 2408 lacks the mawla sentence; Thaqalayn's content is a command to hold fast to the Book and the household as guides — devotional/moral instruction that supports love of the ahl al-bayt, not a succession-authority frame. Characterizing it as 'supporting the authority-frame' overreads the locus."
+      },
+      {
+        "round": 2,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R01-E03",
+        "dispute_type": "overclaim",
+        "reason": "Claim conjoins three propositions under locus Muslim 2408, but Muslim 2408 contains neither the mawla sentence nor an explicit Yemen-campaign framing tying Zayd's narration to Burayda/complaints. Locus supports only 'Thaqalayn, no mawla sentence in this route'; 'earliest/most widely narrated framing with Yemen context' is unsupported by that locus and needs chain/context argument not supplied."
+      },
+      {
+        "round": 2,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R01-E05",
+        "dispute_type": "overclaim",
+        "reason": "Tabuk reports (Bukhari 4416, Muslim 2404) use manzila analogy wording, not an explicit Arabic term for deputy/steward/khalifa as claimed. The contrast 'explicit investiture at Tabuk vs ambiguous at Ghadir' overstates the Tabuk text; its wording is itself an analogy requiring interpretation, and is occasion-bounded."
+      },
+      {
+        "round": 2,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R01-E06",
+        "dispute_type": "unsupported",
+        "reason": "Absence of a Ghadir locus in Sahih al-Bukhari is an argument from editorial selection/scope, not textual evidence that Bukhari's Ali material is only love/merit or that Ghadir lacks succession sense. No cited Bukhari text defines mawla at Ghadir; negative cataloguing cannot bear that interpretive weight."
+      },
+      {
+        "round": 3,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R02-E01",
+        "dispute_type": "overclaim",
+        "reason": "The loci (Tirmidhi 3713, Ibn Majah 121, al-Kafi) establish a public address at Khumm to those present; they do not establish a counted universal audience or the comparative judgment 'disproportionate to a local apology'. The disproportion is computed against FOR's own characterization of the Yemen framing, not against anything in the cited texts; the same loci transmit the mawla sentence alongside Thaqalayn farewell material, which supports a dispersal-junction farewell reading at least as well. The stated audience-scale is an interpretive inference sold as textual fact."
+      },
+      {
+        "round": 3,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R02-E02",
+        "dispute_type": "overclaim",
+        "reason": "Q2:257's second hemistich makes taghut the mawla of the disbelievers paired with bringing them from light into darkness; on FOR's darkness/light-equals-governance method, taghut would exercise governing authority. The verse marks mawla as allegiance/protection on both sides; 'authoritative protective walaya... capable of succession' imports a step ('capable of') that the verse nowhere predicates, and God bears no successor-relation that could be transferred by 'man kuntu mawlahu'."
+      },
+      {
+        "round": 3,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R02-E04",
+        "dispute_type": "overclaim",
+        "reason": "No cited route contains both Zayd's Thaqalayn and the mawla sentence; 'complementary transmission of one occasion' is a harmonizing reconstruction across distinct chains (Zayd; al-Bara'/others), not a fact any single locus states. If FOR's own premise holds — that transmitters select material by purpose — then the selection itself is evidence: the Sahih-graded Zayd route at Khumm carries no mawla sentence, and the mawla-sentence routes are housed in virtue/love-of-Ali chapters (Tirmidhi Manaqib; Ibn Majah Muqaddima), showing how the earliest graders understood the material. The locus supports co-occasionality at most, not complementary completeness."
+      },
+      {
+        "round": 3,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R02-E01",
+        "dispute_type": "overclaim",
+        "reason": "Q33:6's continuation ('his wives are their mothers') regulates a marital-kinship consequence; it does not show the verse's first clause ('awla over the believers than their own selves') operates only in a personal-rights register, nor cancel its use as the preamble's authority-claim grounding. The locus contains both clauses; selecting the second to re-register the first is an interpretive overclaim."
+      },
+      {
+        "round": 3,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R02-E02",
+        "dispute_type": "overclaim",
+        "reason": "The Bukhari Aisha cluster (ca. 648/680/687) establishes Abu Bakr was ordered to lead prayer in the final illness — a temporary, prayer-specific deputization. It does not establish that prayer-leadership was understood by any actor as succession-designation, nor comprehensively establish total silence of objection across all transmissions; absence-from-this-cluster is an argument from silence, as AGAINST concedes, and cannot bear the 'behavioral disambiguation' weight placed on it."
+      },
+      {
+        "round": 3,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R02-E03",
+        "dispute_type": "unsupported",
+        "reason": "'Most widely circulated version' is a quantitative transmission claim not supported by the cited loci (Musnad Ahmad approx. 18486-18534; al-Mustadrak approx. 4645-4670, numbering admittedly varies). More importantly, the du'a's walaya/enmity sanction language does not by itself establish a love-only sense; the locus is equally consistent with allegiance-sanction following a declaration of standing/authority, so the love-only gloss overreaches the locus."
+      },
+      {
+        "round": 4,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R03-E01",
+        "dispute_type": "overclaim",
+        "reason": "Q33:6 defines the Prophet's awla-relation and its legal consequences; it says nothing about that predicate being transferable or held by another. Using the verse to supply a transferable relation-type adds a step (transferability) the locus does not contain, and 'mawla denotes the awla-holder' is an interpretive equation asserted, not attested: Tirmidhi 3713's interrogative preamble affirms a premise, it does not define mawla. The verse grounds FOR's premise, not the conclusion drawn from it."
+      },
+      {
+        "round": 4,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R03-E02",
+        "dispute_type": "overclaim",
+        "reason": "FOR's own R3 uncertainty concedes the awla-question-plus-transfer performative sequence is present only in some routes. Where present, the audience's affirmation establishes the Prophet's existing claim as common ground — the standard a fortiori setup — not that the transfer formula re-predicates that maximal relation onto Ali, and still less with the post-mortem temporal scope succession requires; no route pairs the sequence with 'after me'. Grammatical availability of an antecedent relation does not include the operator that alone distinguishes succession from present standing."
+      },
+      {
+        "round": 4,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R03-E03",
+        "dispute_type": "unsupported",
+        "reason": "The claim that the du'a's walaya/enmity language is 'language of imposed allegiance obligation rather than private affection' consistent with investiture is fit, not discrimination: the identical sanction formula and love/enmity pairing occur in non-investiture virtue material in the same chapter (Tirmidhi 3712), while attested function-assignments carry no sanction at all. The cited loci are thus equally or better explained by the loyalty-genre reading, so they do not support the investiture reading over its rival — FOR's own uncertainty list concedes the sanction reading is interpretive."
+      },
+      {
+        "round": 4,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R03-E01",
+        "dispute_type": "overclaim",
+        "reason": "Q2:257's taghut hemistich shows mawla denotes a claimant allegiance/protection authority (taghut 'brings them out of light into darkness' as their mawla), not that mawla excludes authority or office; the verse supports FOR's authority-protection core sense and says nothing about succession, which FOR derives from the Q33:6 awla preamble and Harun predication, not from Q2:257. Inferring 'no office content anywhere' from this verse overclaims the locus."
+      },
+      {
+        "round": 4,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R03-E02",
+        "dispute_type": "overclaim",
+        "reason": "Muslim 2408 establishes that Zayd's Khumm narration includes a Thaqalayn farewell charge; it does not state that the halt's genre was farewell rather than investiture, nor characterize Khumm as a constitutional vs non-constitutional venue. The venue-genre conclusion is AGAINST's interpretation of the setting, not a claim in the locus; the same halt per other routes carries the mawla transfer formula absent from this route."
+      },
+      {
+        "round": 4,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R03-E03",
+        "dispute_type": "unsupported",
+        "reason": "The cited Ibn Hisham/Tabari loci supply chronology (Dhu'l-Hijja 10 AH to Rabi' I 11 AH) but cannot support the exhaustive negative 'no transmitted report from that interval records him repeating the mawla formula' — no locus performs that survey, and AGAINST-R03 itself flags this as an argument from silence. A negative universal over all transmissions is unsupported by the cited loci as presented."
+      },
+      {
+        "round": 5,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R04-E01",
+        "dispute_type": "overclaim",
+        "reason": "Neither Muslim 2408 nor Tirmidhi 3713 states that 'all regional constituencies' were present at Khumm or that Khumm was the last community-wide assembly; the loci report a hajj-return halt and its content, and FOR's own uncertainty list concedes audience composition varies across narrations. The 'last universal assembly' premise is reconstruction imposed on the loci, and it is undercut by the transmitted Arafa Farewell Sermon — a larger universal venue, used days earlier without any designation content — which the loci FOR cites do not address."
+      },
+      {
+        "round": 5,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R04-E02",
+        "dispute_type": "overclaim",
+        "reason": "Q7:142 supports that Harun bore a deputyship charge, but the verse itself frames it as a charge for the duration of Moses' absence at the miqat — deputization that lapses on return, in a narrative where Harun predeceases Musa so no post-mortem succession ever occurs. The locus supplies absence-deputization, not the open-ended post-mortem authority FOR needs; deriving the latter from it overclaims the verse."
+      },
+      {
+        "round": 5,
+        "challenger": "AGAINST",
+        "evidence_id": "FOR-R04-E03",
+        "dispute_type": "misattribution",
+        "reason": "Bukhari 4416 and Muslim 2404 report the manzila formula at Tabuk, as a temporary deputyship over Medina during the campaign — no Ghadir route in the debate's cited corpus contains the Harun formula or any analogy. Deploying these loci to supply the predication the Ghadir sentence allegedly performs attributes to the Ghadir occasion content that belongs to a different occasion and function; the report's own stated exception ('no prophet after me') further shows the Prophet scoped his analogies explicitly, which the Ghadir sentence lacks."
+      },
+      {
+        "round": 5,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R04-E01",
+        "dispute_type": "overclaim",
+        "reason": "Tirmidhi 3712 as cited attests a love/enmity-to-the-Prophet formula addressed to Ali; it does not attest the identical walaya/enmity sanction du'a of the Ghadir route word-for-word, and AGAINST-R04 itself concedes the point is phrasal parallelism, not verbatim identity. Parallel love-language in the same chapter shows the chapter houses Ali's walaya-status material; it does not show the Ghadir sanction-tail belongs to a non-investiture genre, still less that 3712's context is 'plainly non-investiture' — 3712 defines love of Ali by love of the Prophet, which is status-language (see FOR-R05-E03)."
+      },
+      {
+        "round": 5,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R04-E02",
+        "dispute_type": "unsupported",
+        "reason": "The claim that 'every attested function-assignment carries no sanction' rests in part on Yemen command reports cited with no single locus ('as transmitted in the Sunan'), so the exhaustive negative over the Yemen corpus is unsupported as presented; and even for Tabuk (Bukhari 4416/Muslim 2404), absence of a sanction-tail in a bounded, lapsing deputyship does not support the conclusion drawn, since on FOR's Premise K a permanent post-mortem transfer is precisely where a sanction is predicted and a temporary one is not. The locus supports 'Tabuk has no du'a', not 'the du'a cannot mark investiture'."
+      },
+      {
+        "round": 5,
+        "challenger": "FOR",
+        "evidence_id": "AGAINST-R04-E03",
+        "dispute_type": "overclaim",
+        "reason": "Absence of ba'di from Tirmidhi 3713/Ibn Majah 121 is, at most, absence of one adverb; AGAINST's conclusion that 'the succession sense rests on weaker chains than the present-standing sense' overclaims, because FOR's succession sense (Premise I) is derived from the transfer structure plus the Q7:142 kh-l-f antecedent, not from any ba'di-bearing route. The cited Mustadrak locus (approx. 4645-4670, numbering admittedly unstable) is also asked to bear an exhaustive negative ('appears only in...') that AGAINST-R04's own uncertainty concedes it has not surveyed across all collections."
+      }
+    ]
+  },
+  "ballots": {
+    "FOR_evaluator": {
+      "vote": "AGAINST",
+      "rationale": "FOR established the awla preamble (FOR-R01-E01, FOR-R01-E02) and Harun predication (FOR-R04-E02, FOR-R04-E03), and in R5 answered the ba'di and co-holding objections with prospective performative and nested delegation. AGAINST had the stronger logical chain overall: present-relation grammar, missing temporal/scope operators, and function-naming asymmetry remained not directly supplied by Ghadir loci, while AGAINST-R05-E01 (Arafa, no designation) and AGAINST-R05-E03 (Tabuk scoping exception) undercut FOR's venue and analogy imports; AGAINST-R04-E03 was inconclusive but its core absence point was conceded by FOR. Both sides made concessions and withdrew overclaims (FOR's Q2:257, AGAINST's Tabuk wording/silence weight), warranting high honesty scores. Logic/rebuttal edge to AGAINST carries the heavily weighted logical rubric."
+    },
+    "AGAINST_evaluator": {
+      "vote": "AGAINST",
+      "rationale": "AGAINST wins on logic, the heaviest-weighted criterion (0.60). The debate narrowed to whether the strong-chain Ghadir sentence predicates succession. AGAINST sustained a disciplined burden-shifting case: the mawla-relation in 'man kuntu mawlahu' must be one the Prophet already bears to each believer; the temporal operator 'ba'di' and any function/scope statement are absent from the strong-chain routes; and every succession element (Harun analogy, transferability of Q33:6's awla predicate, ba'di wording) is imported from other occasions or weaker chains. FOR's responses were coherent and adaptive — the awla-holder reading (Premise J's nested delegation) dissolved the co-instantiation oddity, and the prospective-performative move (FOR-R05-E01, Q7:142 'ukhlufni fi qawmi' with no ba'di, reviewed as supported) was FOR's strongest single argument — but AGAINST's final rebuttal showed Q7:142's charge is bounded absence-deputization at the miqat (AGAINST-R05-E02, supported) and that no Ghadir route contains any Harun reference, so the entailment remains an interpretive bridge never grounded in a Ghadir locus. AGAINST's Arafa comparison (AGAINST-R05-E01, supported: Muslim 1218's universal Farewell address contains no mawla formula or designation) decisively undercut FOR's 'last universal assembly' venue premise. Evidence scores are even (6/6): both sides had multiple supported entries but each carried inconclusive reviews on load-bearing items — FOR-R02-E02 (Q2:257 authority gloss, inconclusive and later withdrawn) on FOR's side; AGAINST-R01-E03 (inconclusive) and AGAINST-R03-E01 (inconclusive: Q2:257 uses waliyyu, not mawla, weakening AGAINST's Premise D wording) on AGAINST's side. AGAINST's several silence-based claims (prayer-leadership, no Medina repetition) were flagged inconclusive but AGAINST itself repeatedly downgraded them to corroboration, which limits damage. Rebuttal: AGAINST forced two explicit withdrawals (Tabuk 'explicit khilafa term' phrasing; 'most widely circulated' quantifier) and dismantled FOR's Q2:257 support; FOR forced one withdrawal-equivalent (AGAINST-R01-E03's overconjoined claim) and answered the ba'di and co-holding questions directly but never supplied a transmitted Ghadir locus carrying succession content. Intellectual honesty is high for both (FOR: 8 — withdrew Q2:257, conceded no ba'di in strong chains, no Medina repetition, contested congratulation chains; AGAINST: 9 — four withdrawals/concessions in R4 alone, consistently flagged silence arguments and edition-numbering uncertainty). Weighted: AGAINST 78, FOR 63. Vote: AGAINST — the Sunni reading that Ghadir established Ali's standing and the community's loyalty obligation, not designation of succession, survived every round as the reading supported by the strong-chain loci as transmitted."
+    },
+    "note": "Evaluators are each side's own agent (FOR evaluator = Shia-side agent scoring both positions, etc.), ballots cast independently after ledger freeze, rationales cite ledger evidence IDs."
+  },
+  "preliminary_verdict": {
+    "average_scores_raw": {
+      "AGAINST": 78.5,
+      "FOR": 67
+    },
+    "average_scores_capped": {
+      "AGAINST": 78.5,
+      "FOR": 67
+    },
+    "evidence_reliability_cap": {
+      "AGAINST": 1,
+      "FOR": 1
+    },
+    "votes": {
+      "AGAINST": 2,
+      "FOR": 0,
+      "TIE": 0
+    },
+    "vote_status": "unanimous",
+    "winner": "AGAINST",
+    "basis": "unanimous_vote"
+  },
+  "ratification": {
+    "FOR": {
+      "accept": true,
+      "explanation": "Ratify preliminary AGAINST verdict; consistent with own ballot that AGAINST had stronger logical chain on present-relation grammar and missing temporal/scope operators in strong-chain Ghadir loci."
+    },
+    "AGAINST": {
+      "accept": true,
+      "explanation": "Both ballots independently voted AGAINST with consistent rationales: AGAINST held the logical burden-shifting case (present-relation grammar, absent ba'di and scope operators in strong chains, succession content imported from extra-Ghadir loci), and the Arafa comparison undermined the venue premise. FOR's strongest moves (awla-holder reading, prospective-performative Q7:142) were answered with bounded absence-deputization and the absence of any Harun reference in Ghadir routes. Honesty was high on both sides. Preliminary verdict matches the ballots; ratify."
+    },
+    "outcome": "MUTUAL_AGREEMENT"
+  },
+  "artifacts": {
+    "transcript_markdown": "transcript.md",
+    "export_json": "export.json",
+    "provenance": "provenance.md",
+    "session": "sessions/ghadir-khumm-staged-20261230/ (gitignored runtime; exports committed only)"
+  },
+  "incomplete_attempt_note": "An earlier non-staged attempt (session ghadir-khumm-20261230) auto-finalized its ledger before evidence review, so reviews could not be applied in-phase; it was abandoned (not edited, not committed) and this staged session rerun correctly: manual rounds -> EVIDENCE_REVIEW (reviews applied via CLI) -> finalize -> ballots -> ratifications. Held rematch2 session dir left untouched/uncommitted."
+}
