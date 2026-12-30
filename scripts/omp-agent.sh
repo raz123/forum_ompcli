@@ -12,20 +12,28 @@
 # a bare JSON reply. omp is invoked in non-interactive print mode (-p), with
 # tools disabled so the model can only reason and answer.
 #
-# Environment:
-#   OMP_BIN   omp executable to run (default: omp from PATH)
 #   OMP_MODEL optional model passed as --model (default: omp's own default)
+#   --model VALUE overrides OMP_MODEL for this invocation only (per-side model)
 set -euo pipefail
 
 side=""
+model_override=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --side)
       side="${2:?--side requires a value (FOR|AGAINST)}"
       shift 2
       ;;
+    --model)
+      model_override="${2:?--model requires a value}"
+      shift 2
+      ;;
+    --model=*)
+      model_override="${1#--model=}"
+      shift
+      ;;
     *)
-      echo "omp-agent.sh: unknown argument: $1 (only --side FOR|AGAINST is supported)" >&2
+      echo "omp-agent.sh: unknown argument: $1 (only --side FOR|AGAINST [--model VALUE] is supported)" >&2
       exit 2
       ;;
   esac
@@ -71,7 +79,9 @@ prompt_file="$tmpdir/prompt.txt"
 } > "$prompt_file"
 
 model_args=()
-if [ -n "${OMP_MODEL:-}" ]; then
+if [ -n "$model_override" ]; then
+  model_args=(--model "$model_override")
+elif [ -n "${OMP_MODEL:-}" ]; then
   model_args=(--model "$OMP_MODEL")
 fi
 

@@ -1,0 +1,44 @@
+{
+  "schema_version": "forum-live-debate-1",
+  "id": "live-reason-moral-truths-rematch",
+  "session_id": "reason-moral-truths-rematch-20261230",
+  "motion": "Reason can independently establish moral truths without divine revelation.",
+  "status": "completed",
+  "relationship_to_history": "Rematch of the prior ompcli live run (debates/live-reason-moral-truths-ompcli/, session reason-moral-truths-ompcli-20261230), fixing its three defects: unreviewed evidence, circular repeat rounds, same-model agents. Distinct from historical Debate 05, which remains continuation_pending_missing_source_state; not a continuation or reconstruction of it. Prior records (debates/02..05, both prior live runs) untouched.",
+  "engine": {"implementation": "github.com/raz123/forum_ompcli (Go)", "protocol_version": "1.0", "config_hash": "1ab12826886f1f365d9cb29856c4c5ff4138e131305e584596d39d540ce6742d", "max_rounds": 5, "rubric": "logical", "weights": {"evidence": 0.1, "logic": 0.6, "rebuttal": 0.2, "intellectual_honesty": 0.1}},
+  "scope_guardrails": "Spec section 21: epistemic independence only (not ontological independence from God); distinguished moral value/obligation/knowledge of divine commands/accountability; no claim reason establishes all religious duties or replaces revelation; Mu'tazilite rationalism and Ash'ari (al-Juwayni, al-Ghazali) represented without caricature.",
+  "agents": {
+    "transport": "provider=command via scripts/omp-agent.sh (omp -p --no-session --no-tools --no-lsp --no-pty), blind same-round packets, engine-validated single JSON replies; wrapper extended with per-invocation --model (overrides OMP_MODEL env).",
+    "FOR": "omp model muse-ember-1.1 (OpenCode Go) via scripts/omp-agent.sh --side FOR --model muse-ember-1.1",
+    "AGAINST": "omp model glm-5.3 (OpenCode Go) via scripts/omp-agent.sh --side AGAINST --model glm-5.3",
+    "evidence_reviewer": "third independent omp agent, model deepseek-v4-pro (OpenCode Go), neutral prompt: verify each claim vs cited work/locus from model knowledge only; supports/contradicts/inconclusive; exact loci unverified => inconclusive; never invent verification. Reviews applied via forum review CLI after rounds, ledger frozen via finalize-evidence BEFORE ballots."
+  },
+  "novelty": {
+    "instruction": "Frozen in config special_instructions: R1 core positions; every later round must introduce at least one NEW premise/argument absent from prior rounds and must not repeat prior-round text; explicit new-premise-injection examples per side; repeating a prior round = instruction violation.",
+    "compliance": "Compliant all rounds, each submission explicitly labels its new premise. FOR: R2 pre-khitab hukm cases; R3 dominion-variation invariance + first-order/meta level distinction; R4 horizontal waivable claim-relations (Premise E); R5 issuer-is-not-sovereign performative demand (Premise F). AGAINST: R2 entitlement-under-dominion (mulk) + underdetermination; R3 judex in causa sua / Alston epistemic circularity + essential-vs-deontic distinction; R4 demand-structure analysis (Premise E); R5 bridge-norm circularity (Premise F). No round repeats a prior round."
+  },
+  "rounds": [
+    {"round": 1, "evidence": {"FOR": 3, "AGAINST": 4}},
+    {"round": 2, "evidence": {"FOR": 3, "AGAINST": 4}},
+    {"round": 3, "evidence": {"FOR": 4, "AGAINST": 3}},
+    {"round": 4, "evidence": {"FOR": 4, "AGAINST": 3}},
+    {"round": 5, "evidence": {"FOR": 4, "AGAINST": 3}, "request_end": {"AGAINST": true}}
+  ],
+  "early_termination": "No early end: FOR never set request_end; debate closed by round cap (5 rounds), then evidence review. Early-end rule (>=2 rounds, both-request) was available but not triggered.",
+  "evidence_ledger": {
+    "entries": 35,
+    "finalized": true,
+    "finalized_before_ballots": true,
+    "outcomes": {"supports": 31, "contradicts": 0, "inconclusive": 4, "unreviewed": 0},
+    "reviewer": "neutral-reviewer-deepseek-v4-pro (omp model deepseek-v4-pro)",
+    "note": "Real review performed by a third omp agent against its knowledge of the cited works; per-item notes (in export.json/transcript.md) state the basis and where exact loci/pagination were unverified. Limitation: no external source consultation — verdicts are model-knowledge assessments, not page-level verification; constructed/thought-experiment claims were marked inconclusive (4)."
+  },
+  "ballots": {
+    "FOR_evaluator": {"vote": "AGAINST", "normalized_scores": {"FOR": 71.5, "AGAINST": 80.5}},
+    "AGAINST_evaluator": {"vote": "AGAINST", "normalized_scores": {"FOR": 78.0, "AGAINST": 84.0}},
+    "note": "Ballots cast independently after ledger freeze, seeing the reviewed ledger. Both voted AGAINST (FOR evaluator against its own side; AGAINST evaluator for its own side). No tiebreak needed."
+  },
+  "preliminary_verdict": {"average_scores": {"FOR": 74.75, "AGAINST": 82.25}, "votes": {"FOR": 0, "AGAINST": 2, "TIE": 0}, "vote_status": "unanimous", "score_leader": "AGAINST", "winner": "AGAINST", "basis": "unanimous_vote"},
+  "ratification": {"FOR": {"accept": true}, "AGAINST": {"accept": true}, "outcome": "MUTUAL_AGREEMENT"},
+  "artifacts": {"transcript_markdown": "transcript.md", "export_json": "export.json", "provenance": "provenance.md", "session": "sessions/reason-moral-truths-rematch-20261230/ (gitignored runtime dir; exports committed only, following live-debate precedent)"}
+}

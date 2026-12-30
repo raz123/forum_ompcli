@@ -27,6 +27,7 @@ ratification, and a browser dashboard for manual control.
 > session JSON is supported losslessly with `forum import-legacy`.
 > A live completed Go-engine debate (`debates/live-reason-moral-truths/`, same motion as Debate 05) is included as a distinct new debate — not a continuation; Debate 05 remains `continuation_pending_missing_source_state`.
 > A second live debate (`debates/live-reason-moral-truths-ompcli/`, omp agents via `scripts/omp-agent.sh`, 5 rounds, split ballot decided for FOR on average scores, `ONE_SIDED_RATIFICATION`) is likewise a distinct new debate, not a continuation of Debate 05.
+> A rematch of that run (`debates/live-reason-moral-truths-rematch/`, distinct models per side — FOR `muse-ember-1.1`, AGAINST `glm-5.3`, reviewer `deepseek-v4-pro` — forced-novelty rounds, evidence reviewed 31 supports / 4 inconclusive of 35 before ballots, unanimous AGAINST 74.75–82.25, `MUTUAL_AGREEMENT`) likewise stands alone, not a continuation of Debate 05.
 
 ## Quick start
 
