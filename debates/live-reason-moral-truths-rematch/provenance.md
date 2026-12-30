@@ -46,7 +46,7 @@ premise explicitly (with per-side injection examples). Compliance, per round
   distinction · R4 demand-structure analysis (Premise E) · R5 bridge-norm
   circularity (Premise F)
 
-## Evidence review (real, before ballots)
+## Evidence review (third-model doctrinal-accuracy assessment, before ballots; reviewer notes state no page-level verification)
 
 After round 5, all 35 ledger entries were sent to the neutral reviewer agent
 (`deepseek-v4-pro`), instructed to verify each claim against its cited
